@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>NewsBoard</title>
+    <style>
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .search-form input,
+        .search-form select,
+        .search-form button {
+            padding: 8px 10px;
+            margin-right: 8px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .comments {
+            color: #1a73e8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>NewsBoard</h1>
+</div>
+
+<div class="container">
+    <form class="search-form" method="get">
+        <input type="text" name="q" placeholder="Поиск..." value="{{ q }}">
+        <select name="section">
+            <option value="">Все разделы</option>
+            {% for s in sections %}
+                <option value="{{ s }}" {% if section == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Найти</button>
+    </form>
+
+    <div class="grid">
+        {% for article in articles %}
+            <article class="card">
+                <h3>{{ article.title }}</h3>
+                <div class="meta">Раздел: {{ article.get_section_display }}</div>
+                <p>{{ article.content|truncatechars:100 }}</p>
+                <div class="comments">💬 {{ article.comment_count }} комментариев</div>
+            </article>
+        {% empty %}
+            <p>Статьи не найдены.</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
